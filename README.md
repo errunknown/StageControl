@@ -1,70 +1,67 @@
-# StageControl — pirmasis MVP
+# StageControl
 
-StageControl yra Windows programa, jungianti vietinių garso failų atkūrimą ir Microsoft PowerPoint demonstracijos valdymą.
+**StageControl** is a live-event and stage control desktop application built with Python and PySide6. It combines multi-playlist music playback, a PlayIt Live-style Quick Launch soundboard, fullscreen PowerPoint presentation control, an Event Plan cue sheet with **Behringer WING Compact** OSC automation, a Stage Timer, and emergency Panic / Technical Problem modes in a single dark-themed interface.
 
-## Reikalavimai
+---
 
-- Windows 10 arba Windows 11
-- Python 3.10+ (rekomenduojama Python 3.11 arba 3.12)
-- Įdiegtas Microsoft PowerPoint (desktop versija)
-- Projektorius / antras ekranas (kai norima rodyti skaidres atskirai)
+## Features
 
-## Paleidimas
+### Music Player
+- **Multi-Playlist Support**: Switch between playlists or create new ones directly from the playlist dropdown.
+- **Playback Modes**:
+  - **AUTO**: Automatically advances to the next track in the originating playlist.
+  - **DUCK**: Smoothly lowers music volume to 20% for speech and restores it on toggle.
+  - **XFADE (Crossfade)**: Smoothly fades out the last 3 seconds between `AUTO` tracks (with per-track right-click exclusion).
+  - **FADE IN**: Smoothly fades in audio over 0.35s when starting playback.
+- **Drag & Drop Reordering**: Reorder tracks inside any playlist or drag them directly onto Quick Launch tiles.
+- **Per-Device Audio Routing & Volume**: Select any Windows audio output device and control its Windows system master volume in real time.
 
-1. Išarchyvuokite aplanką.
-2. Dukart spustelėkite `install.bat`.
-3. Kai diegimas baigsis, paleiskite `run.bat`.
+### Quick Launch
+- **PlayIt Live-Style Tiles**: Displays slot number, auto-fitting full track title, and audio duration.
+- **Live Countdown & Fade-Out**: Clicking a playing tile shows remaining time (`-MM:SS`) with a progress bar; clicking it again smoothly fades out and stops playback.
+- **Customizable**: Configurable slot count (`1–24`), right-click context menu to rename, set custom colors, or clear slots, plus **Edit Mode** for drag-and-drop slot swapping.
+- **Keyboard Triggers**: Press `1`–`9`, `0` (or `Ctrl+1`–`Ctrl+0`) to trigger slots 1–10.
 
-Arba terminale:
+### PowerPoint Control
+- **Dedicated Fullscreen Projector Window**: Renders slides edge-to-edge on the selected display without title bars or scrollbars, with slide caching and preloading for instant transitions.
+- **Slide Previews & Navigation**: Current and next slide previews, `Previous`, `Next`, `Go to Slide...`, `Start Show`, `End Show`, and `Replace` presentation.
+- **Custom Blackout**: Supports pure black or a custom Blackout background image.
+- **Dedicated Audio Output & Volume**: Select and control the Windows audio output device from the PowerPoint panel.
+
+### Event Plan & Behringer WING Compact OSC
+- **Script Import**: Import `.docx`, `.pdf`, or `.txt` event scripts with automatic time extraction and keyword tagging (`AUDIO`, `SLIDES`, `MIC`, `LIGHTS`).
+- **Interactive Cue Cards**: Multi-line cue editor, category filters, `Done` checkboxes, `Active Cue` highlighting, and `NEXT CUE` progression.
+- **Direct Linking**: Link Quick Launch slots, PowerPoint slide numbers, and **Behringer WING Compact** OSC actions (`Snapshot`, `Channel Mute`, `Channel Fader`) to any cue.
+
+### Stage Timer, Emergency Modes & Utilities
+- **Stage Timer**: Centered countdown timer (`1–180 min`) with warning color (`≤ 1 min`) and flashing overtime counter (`+MM:SS`).
+- **PANIC & TECH PROBLEM Switches**: Toggleable emergency modes with animated full-window color themes (crimson for Panic, amber for Tech Problem), automatic blackout/override image, technical audio playback, and optional WING OSC actions—restoring your previous state when turned off.
+- **Show Profiles**: Save, load, reorder, and delete complete show configurations (`shows/*.json`), plus **Full Reset**.
+- **Pre-Show Check**: One-click verification of audio files, displays, PowerPoint status, emergency media, and Behringer WING network reachability (`ping`).
+- **Settings & Custom Shortcuts**: Sidebar-organized settings for media paths, WING IP/port, Show Profiles, and customizable keyboard shortcuts with keycap badges on buttons.
+
+---
+
+## Requirements & Running from Source
+
+- Windows 10 / 11
+- Python 3.11+
+- Microsoft PowerPoint (required only for PowerPoint presentation loading/exporting)
+
+Install dependencies and run:
 
 ```powershell
-py -3 -m pip install -r requirements.txt
-py -3 main.py
+pip install -r requirements.txt
+python main.py
 ```
 
-## Kaip naudoti
+---
 
-### Muzika
-- `+ ADD TRACKS` — įkelti MP3, WAV ir kitus palaikomus garso failus.
-- Dukart spustelėkite dainą sąraše arba pažymėkite ją ir spauskite PLAY.
-- Nutempkite dainą iš grojaraščio ant norimos iš 8 greito paleidimo plytelių. Taip pat galima naudoti `ASSIGN SELECTED TO QUICK LAUNCH`.
-- Grojaraštis ir greitojo paleidimo priskyrimai išsaugomi `stagecontrol_settings.json`.
+## Building Standalone `.exe`
 
-### PowerPoint
-- Prijunkite projektorių / antrą ekraną prieš paleisdami skaidrių demonstraciją.
-- Spauskite `OPEN POWERPOINT FILE`, pasirinkite `.pptx` arba `.ppt`.
-- Pasirinkite ekraną ir spauskite `START SHOW`.
-- Skaidres valdykite Next / Previous / Go to Slide mygtukais.
-- `BLACKOUT` laikinai užtemdo demonstraciją; paspaudus dar kartą, skaidrės grąžinamos. Jei PowerPoint atmeta komandą (pvz., demonstracija jau uždaryta), programa parodys aiškesnį pranešimą.
-- Po skaidrių numeriu rodomos dabartinės ir kitos skaidrės miniatiūros (PowerPoint eksportuoja jų peržiūras į laikiną Windows aplanką).
-- Ekranų sąrašas sudaromas pagal prijungtus Windows ekranus; pasirinkimas perduodamas PowerPoint kaip 1-based `ShowOn` numeris.
-- `END SHOW` uždaro demonstracijos režimą, bet ne pačią PowerPoint programą.
+```powershell
+pip install pyinstaller
+python -m PyInstaller --noconfirm --onefile --windowed --icon=icon.ico --name StageControl main.py
+```
 
-## Klaviatūros trumpiniai
-
-- Ctrl + Alt + P — Play / Pause
-- Ctrl + Alt + S — Stop
-- Ctrl + Alt + Right — kita daina
-- Ctrl + Alt + Left — ankstesnė daina
-- Ctrl + Alt + Up — kita skaidrė
-- Ctrl + Alt + Down — ankstesnė skaidrė
-- Ctrl + Alt + B — Blackout / Restore
-
-Trumpiniai veikia, kai StageControl programa aktyvi arba jos langas yra atidarytas Windows programų sesijoje. Tai nėra globalūs Windows hotkey, kurie veiktų visose programose.
-
-## Svarbu — pirmojo prototipo ribos
-
-- Tai veikiantis pradinis prototipas, o ne galutinai ištestuota renginių produkcinė versija. Blackout ir ekranų pasirinkimas turi būti patikrinti konkrečiame Windows / Office / projektoriaus derinyje.
-- Garso formatų palaikymas priklauso nuo Windows / Qt Multimedia kodekų.
-- PowerPoint automatizavimui būtina įdiegta Microsoft PowerPoint desktop programa ir `pywin32`.
-- Monitorių numeracija PowerPoint aplinkoje gali skirtis nuo Windows ekrano numeracijos. Pirmą kartą būtina patikrinti projektoriaus pasirinkimą.
-- Kol kas nėra automatinio atkūrimo po programos ar kompiuterio gedimo, garso crossfade, cue taškų, MIDI / Stream Deck palaikymo ar globalių klavišų.
-- Prieš naudojant gyvame renginyje, išbandykite su tikru projektoriumi ir visais naudojamais garso failais.
-
-## Tolimesnis vystymas
-
-1. Tiksliai suderinti PowerPoint projektoriaus ekrano parinkimą.
-2. Padaryti greito paleidimo plytelių pavadinimų / spalvų redagavimą.
-3. Pridėti kelis atskirus grojaraščius ir renginio profilius.
-4. Pridėti globalius klaviatūros trumpinius.
-5. Supakuoti į vieną Windows `.exe` diegiamą programą.
+The standalone executable will be created at `dist\StageControl.exe`. Settings (`stagecontrol_settings.json`) and saved shows (`shows\`) are stored next to the executable.

@@ -67,3 +67,13 @@ To move existing data to a new install, copy `stagecontrol_settings.json` and th
 - Microsoft PowerPoint (required only for PowerPoint presentation loading/exporting)
 
 Settings (`stagecontrol_settings.json`) and saved shows (`shows\`) are stored next to the executable, which for the installed version is the install folder.
+
+## Showcase
+<img width="1920" height="1032" alt="stagecontrol_show1" src="https://github.com/user-attachments/assets/671799e0-4e68-44d8-b91a-586546012cc7" />
+<img width="1920" height="1029" alt="stagecontrol_show2" src="https://github.com/user-attachments/assets/3258f6c6-0211-46f0-9efc-e68c0f2fce6a" />
+<img width="443" height="317" alt="stagecontrol_show3" src="https://github.com/user-attachments/assets/1f7a7e2d-106f-41b0-a788-2ee0d5d9f7a5" />
+<img width="689" height="438" alt="stagecontrol_show4" src="https://github.com/user-attachments/assets/99a2427a-ef31-4d15-9ceb-79051411b217" />
+
+
+
+

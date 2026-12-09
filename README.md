@@ -22,8 +22,13 @@
 - **Customizable**: Configurable slot count (`1–24`), right-click context menu to rename, set custom colors, or clear slots, plus **Edit Mode** for drag-and-drop slot swapping.
 - **Keyboard Triggers**: Press `1`–`9`, `0` (or `Ctrl+1`–`Ctrl+0`) to trigger slots 1–10.
 
-### PowerPoint Control
+### PowerPoint / Projector Control
 - **Dedicated Fullscreen Projector Window**: Renders slides edge-to-edge on the selected display without title bars or scrollbars, with slide caching and preloading for instant transitions.
+- **Compact, Laptop-Friendly Panel Layout**: The Projector Control panel is arranged so the **Current Slide** and **Next Slide** previews stay fully visible on small laptop screens:
+  - Loaded file name on the left and a rounded **status pill** (e.g. `Projector ready`, `Slideshow stopped`) on the right of the header.
+  - **OPEN VIDEO (MP4)**, **WEB / YOUTUBE** and a framed, labelled **POWERPOINT** button group (`OPEN POWERPOINT` + `REPLACE`) share one row; all four buttons have the same height.
+  - **Display**, **Audio** output and **Volume** share a single row.
+  - **Previous**, **Go to Slide...** and **Next** share a single row.
 - **Slide Previews & Navigation**: Current and next slide previews, `Previous`, `Next`, `Go to Slide...`, `Start Show`, `End Show`, and `Replace` presentation.
 - **Custom Blackout**: Supports pure black or a custom Blackout background image.
 - **Dedicated Audio Output & Volume**: Select and control the Windows audio output device from the PowerPoint panel.
@@ -42,26 +47,23 @@
 
 ---
 
+## Installation (Windows Installer)
+
+The easiest way to install StageControl is with the installer `StageControl_Setup.exe`:
+
+- Installs per-user to `%LOCALAPPDATA%\Programs\StageControl` (no administrator rights required).
+- Creates the `shows` folder, which is also where `stagecontrol_settings.json` and the web profile are stored.
+- Adds Start menu shortcuts (app and data folder) and an optional desktop shortcut using the StageControl icon.
+- Includes an uninstaller. Installing a newer version over an existing one keeps your settings and saved shows.
+
+To move existing data to a new install, copy `stagecontrol_settings.json` and the `shows` folder into the install folder. Note that file paths saved in settings (music, slides, media) must exist on the new computer.
+
+---
+
 ## Requirements & Running from Source
 
 - Windows 10 / 11
 - Python 3.11+
 - Microsoft PowerPoint (required only for PowerPoint presentation loading/exporting)
 
-Install dependencies and run:
-
-```powershell
-pip install -r requirements.txt
-python main.py
-```
-
----
-
-## Building Standalone `.exe`
-
-```powershell
-pip install pyinstaller
-python -m PyInstaller --noconfirm --onefile --windowed --icon=icon.ico --name StageControl main.py
-```
-
-The standalone executable will be created at `dist\StageControl.exe`. Settings (`stagecontrol_settings.json`) and saved shows (`shows\`) are stored next to the executable.
+Settings (`stagecontrol_settings.json`) and saved shows (`shows\`) are stored next to the executable, which for the installed version is the install folder.
